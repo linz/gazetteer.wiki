@@ -7,7 +7,7 @@ The New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB) PostgreSQL d
 
 The NZGB Gazetteer database must be migrated from the old production server as this server is to be decommissioned. The server (Windows 2003) and PostgreSQL (8.4) instance on this server are well past end of life for vendor support. This can cause both operational and security support problems. 
 
-The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database base, 2) a [web-application] (http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment. This migration will focus on DevOps methodology such as automated deployment and testing.
+The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database base, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure the robustness in the process.
 
 
 
@@ -15,7 +15,15 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Architectural View ##
 ### Current Operating Model ###
 
-[The database is currently deployed via a bash script](https://github.com/linz/gazetteer/blob/master/src/sql/install.sh). This script runs a series of .sql files that builds the database within a target PostgreSQL host. 
+The database is currently deployed via a [bash script](https://github.com/linz/gazetteer/blob/master/src/sql/install.sh). This script runs a series of .sql files that builds the database objects and sets permissions within a target PostgreSQL host. 
+
+At some stage the gazetteer database was extended to support the web map application. This web app layer is installed via another bash script that adds new database objects and updates permissions. 
+
+The Web application then needs to be configured to read this database
+
+
+
+currently there is no prescribed method for data migration. 
 
 * interface configuration
 

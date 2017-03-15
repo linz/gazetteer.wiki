@@ -13,7 +13,7 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Roles ##
 
 ## Requirements ##
-*  The LINZ’s Spatial Solution Development Lifecycle will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
+*  The LINZ’s *Spatial Solution Development Lifecycle* will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
 *  The data migration must be lossless and non-corrupting. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by automated tests to be complete and without any corruption. 
 * The newly built database must be complete. This must be verified by automated tests and confirm all objects in the old database have been built (e.g. table, columns, sequences, indices, etc.). 
 * Once the new system is stood up, data must be backed up at intervals agreed with the business owner (TBC) 

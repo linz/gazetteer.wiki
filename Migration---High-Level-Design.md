@@ -13,12 +13,12 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Roles ##
 
 ## Requirements ##
-*  The LINZ’s *Spatial Solution Development Lifecycle* will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
-*  The data migration must be lossless and non-corrupting. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by automated tests to be complete and without any corruption. 
-* The newly built database must be complete. This must be verified by automated tests and confirm all objects in the old database have been built (e.g. table, columns, sequences, indices, etc.). 
-* Once the new system is stood up, data must be backed up at intervals agreed with the business owner (TBC) 
-*The entire system is recoverable (Disaster Recovery) within a time as agree with the business owner. 
-* The migration must be of minimal disruption to the NZGB Secretariat team and users
+*  The LINZ’s **Spatial Solution Development Lifecycle** will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
+*  The **data migration must be lossless and non-corrupting**. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by **automated tests** to be complete and without any corruption. 
+* The newly built database must be complete. This must be verified by **automated tests** to confirm all objects in the old database have been built (e.g. table, columns, sequences, indices, etc.). 
+* Once the new system is stood up, data must be **backed up at intervals agreed with the business owner (TBC)** 
+* The entire system is **recoverable (Disaster Recovery) within a time as agree with the business owner**. 
+* The **migration must be of minimal disruption** to the NZGB Secretariat team and users
 * Establishment of development and test environments must be straight forward to support future development 
 * The entire provisioning, deployment and testing of the NZGB database must be documented 
 * ZGB QGIS plugin and web app must have the same level of access to the database as granted on the current server. Data Services will support the configuration of these applications.

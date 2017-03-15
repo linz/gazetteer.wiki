@@ -16,6 +16,7 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Roles ##
 
 * Datacom (DC): New Zealand based company contracted as LINZ main IT services vendor
+* LINZ Data Service (LDS): LINZ web data publishing service
 * LINZ Data Services Group (DS): LINZ business group responsible for managing and providing support to Data Publishing Pipelines and steering LDS operations and supporting contracts. LINZ's Agency LDS Owner and Agency LDS Administrator roles belongs to this group
 * New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB):  New Zealand’s national place naming authority responsible for official place names in New Zealand, its offshore islands and continental shelf, and the Ross Dependency of Antarctica.
 
@@ -25,14 +26,14 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 *  The LINZ’s **Spatial Solution Development Lifecycle** will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
 *  The **data migration must be lossless and non-corrupting**. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by **automated tests** to be complete and without any corruption. 
 * The newly built database must be complete. The migration must be verified by means of **automated test** all all database objects (e.g. table, columns, sequences, indices, etc.) have been assembled and assembled correctly.
-* Current database access must be maintained. The NZGB QGIS plugin and NZGB Place name web app must have the same level of access to the database as granted on the current server. Data Services will support the configuration of these applications. 
-* Users roles must be migrated
+* **Current database access must be maintained**. The NZGB QGIS plugin and NZGB Place name web app must have the same level of access to the database as granted on the current server. Data Services will support the configuration of these applications. 
+* **Users roles** must be migrated
 * Once the new system is stood up, data must be **backed up at intervals agreed with the business owner (TBC)** 
 * The entire system is **recoverable (Disaster Recovery) within a time as agree with the business owner (TBC)**. 
 * The **migration must be of minimal disruption** to the NZGB Secretariat team and users
-* Establishment of development and test environments must be straight forward to support future development 
-* The entire provisioning, deployment and testing of the NZGB database must be documented 
-* CSV files downloads from the webapp and LDS extracts will continue to operate as they did pre-migration  
+* Establishment of **development and test environments** must be straight forward **to support future development**.
+* The entire provisioning, deployment and testing of the NZGB database **must be documented**. 
+* CSV files **downloads from the webapp and LDS** will continue to operate as they did pre-migration.
 
 ## Constraints ##
 

@@ -12,11 +12,12 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Terminology ##
 * DevOps: combination of cultural philosophies, practices, and tools that increases an organisation’s ability to deliver applications and services delivery at high velocity and quality
 * Land Information New Zealand (LINZ): (Māori: Toitū Te Whenua) is the public service department of New Zealand charged with geographical information and surveying functions as well as handling land titles, and managing Crown land and property
+* LINZ Data Service (LDS): LINZ web data publishing service
+
 
 ## Roles ##
 
 * Datacom (DC): New Zealand based company contracted as LINZ main IT services vendor
-* LINZ Data Service (LDS): LINZ web data publishing service
 * LINZ Data Services Group (DS): LINZ business group responsible for managing and providing support to Data Publishing Pipelines and steering LDS operations and supporting contracts. LINZ's Agency LDS Owner and Agency LDS Administrator roles belongs to this group
 * New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB):  New Zealand’s national place naming authority responsible for official place names in New Zealand, its offshore islands and continental shelf, and the Ross Dependency of Antarctica.
 

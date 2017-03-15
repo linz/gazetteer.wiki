@@ -37,6 +37,10 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * CSV files **downloads from the webapp and LDS** will continue to operate as they did pre-migration.
 
 ## Constraints ##
+* A number of large projects are occurring at same time as the proposed NZGB Gazetteer Database Migration. 
+ * This includes the LDS migration project that requires the same Spatial Architect resource. This project will require ~ 5 days of the Spatial Architect time over March / April
+ * NO NZGB resources are available in March. However the NZGB resource are not expected to be required until April. 
+ * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April. 
 
 
 ## Assumptions ##

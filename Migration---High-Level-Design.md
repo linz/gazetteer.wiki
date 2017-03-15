@@ -27,25 +27,18 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 
 The database is currently deployed via a [bash script](https://github.com/linz/gazetteer/blob/master/src/sql/install.sh). This script runs a series of .sql files that builds the database objects and sets permissions within a target PostgreSQL host. 
 
-At some stage the gazetteer database was extended to support the web map application. This web app layer is installed via another bash script that adds new database objects and updates permissions. 
-
- for [dev notes](https://github.com/linz/gazetteer/blob/master/src/NZGBplugin/help/devnotes.html)
-* There are two shell scripts, install.sh for the main (admin) database, and install_web.sh for the web database components. They take command line options that are passed to the postgres command line utilities (-h for host, -d for database, -U for userid), and an optional argument "drop". If the drop argument is specified, then the entire schema is dropped and reinstalled. This will lose all data that was in the database!!!
+At some stage the gazetteer database was extended to support the [web map application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT). This web app component is deployed via another bash script that adds new database objects and updates permissions. 
 
 current-state
-[[https://github.com/linz/gazetteer/tree/1-deployment/deployment/doc/Migration_Curr_state.png]]
+[[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
 _Diagram: Current state of NZGB Database Deployment_
 
 
-### Interface Configuration ###
+#### Interface Configuration ####
 
 - as per [INSTALLATION](https://github.com/linz/gazetteer/blob/master/INSTALLATION)
-
-The installation requires that the sqlalchemy and geoalchemy modules are installed into 
+* The installation requires that the sqlalchemy and geoalchemy modules are installed into 
 python.  
-
-The install.sh and similar scripts in the src/sql folder assist installing the 
-PostGresql database.
 
 Several files need updating to include database strings etc.  These include:
 

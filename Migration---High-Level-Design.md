@@ -32,6 +32,10 @@ At some stage the gazetteer database was extended to support the web map applica
  for [dev notes](https://github.com/linz/gazetteer/blob/master/src/NZGBplugin/help/devnotes.html)
 * There are two shell scripts, install.sh for the main (admin) database, and install_web.sh for the web database components. They take command line options that are passed to the postgres command line utilities (-h for host, -d for database, -U for userid), and an optional argument "drop". If the drop argument is specified, then the entire schema is dropped and reinstalled. This will lose all data that was in the database!!!
 
+current-state
+[[https://github.com/linz/gazetteer/tree/1-deployment/deployment/doc/Migration_Curr_state.png]]
+_Diagram: Current state of NZGB Database Deployment_
+
 
 ### Interface Configuration ###
 

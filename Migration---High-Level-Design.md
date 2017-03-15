@@ -1,7 +1,8 @@
 # !!! IN EARLY DRAFT !!! #
 
+## Terminology ##
 
-## Introduction ##
+## Overview ##
 
 The New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB) PostgreSQL database is a key component that allows the NZGB to manage official and unofficial place names. It keeps a record of decisions about names, events that have affected their status, identifies the physical locations associated with those names, and includes their story where available or known.
 
@@ -9,8 +10,17 @@ The NZGB Gazetteer database must be migrated from the old production server as t
 
 The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database base, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure the robustness in the process.
 
+## Roles ##
+
+## Requirements ##
+
+## Constraints ##
 
 
+## Assumptions ##
+
+
+## Risks ##
 
 ## Architectural View ##
 ### Current Operating Model ###
@@ -19,7 +29,27 @@ The database is currently deployed via a [bash script](https://github.com/linz/g
 
 At some stage the gazetteer database was extended to support the web map application. This web app layer is installed via another bash script that adds new database objects and updates permissions. 
 
-The Web application then needs to be configured to read this database
+ for [dev notes](https://github.com/linz/gazetteer/blob/master/src/NZGBplugin/help/devnotes.html)
+* There are two shell scripts, install.sh for the main (admin) database, and install_web.sh for the web database components. They take command line options that are passed to the postgres command line utilities (-h for host, -d for database, -U for userid), and an optional argument "drop". If the drop argument is specified, then the entire schema is dropped and reinstalled. This will lose all data that was in the database!!!
+
+
+### Interface Configuration ###
+
+- as per [INSTALLATION](https://github.com/linz/gazetteer/blob/master/INSTALLATION)
+
+The installation requires that the sqlalchemy and geoalchemy modules are installed into 
+python.  
+
+The install.sh and similar scripts in the src/sql folder assist installing the 
+PostGresql database.
+
+Several files need updating to include database strings etc.  These include:
+
+src/NZGBplugin/Plugin.py <server> is url of the web server from which the plugin is delivered
+src/gazetteer/gazetteer_roles.sql  '*******' is a password by the "web application" 
+   (not part of this repository)
+src/setenv.sh Install the credentials for dev, uat, and prod databases
+
 
 
 
@@ -68,3 +98,8 @@ Any current database deploy would involve running the bash script to install the
 * The entire provisioning, deployment and testing of the NZGB database must be documented 
 * ZGB QGIS plugin and web app must have the same level of access to the database as granted on the current server. Data Services will support the configuration of these applications.
 * CSV files downloads from the webapp and LDS extracts will continue to operate as they did pre-migration  
+* Migrate current users
+## Target Minimal Viable Product ##
+
+
+## Cost Estimate ##

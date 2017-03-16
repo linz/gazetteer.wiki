@@ -10,6 +10,7 @@ The NZGB Gazetteer database must be migrated from the old production server as t
 The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database base, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure robustness in migration the process.
 
 ## Terminology ##
+* Demilitarized Zone (DMZ): separate sub-network that contains and exposes an organization's external-facing services to a usually larger and untrusted network, usually the Internet for purpose security risks mitigation
 * DevOps: combination of cultural philosophies, practices, and tools that increases an organisation’s ability to deliver applications and services delivery at high velocity and quality
 * Land Information New Zealand (LINZ): (Māori: Toitū Te Whenua) is the public service department of New Zealand charged with geographical information and surveying functions as well as handling land titles, and managing Crown land and property
 * LINZ Data Service (LDS): LINZ web data publishing service
@@ -80,14 +81,51 @@ A process for taking and storing back ups for recovery will be developed and dep
 
 The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
 
-### Risk ###
+## Risk ##
+ 
 
-#### Data lose ####
-##### Risk Mitigation #####
+### Data Loss Risk ###
+There is risk that during migration data could be lost.
 
-Orchestration Risk
+#### Risk Mitigation ####
+Automated data migration tests will be performed to grantee completeness
+
+### Extended Downtime Risk ###
+The database is an important tool of the NZGB. prolonged down time will impact on their ability to undertake there statuary roles. 
+
+#### Risk Mitigation ####
+By employing modern DevOps practises, the database can easily be assembled, data migrated, have the state verified and then be destroyed. This process can be performed many times over with the current production database continuing its operation. Therefore not until Data Services has thoroughly tested the process will they then ask the NZGB to cease interaction with the current database will the migration occurs and the interfaces are reconfigured to use the new database. It is expected will take a few hours to migrate but then the service will also be down for 1-2 days while user cetacean testing is undertaken. 
+
+### Interference Configuration Risk ###
+Failed interface configuration will see the QGIS plugin and or web application unable to communicate with the database. 
+
+#### Risk Mitigation ####
+Before the production migration is undertaken test migrations will be performed that will included system configuration tests. 
+
+### Orchestration Risk ###
+If the migration steps are performed out of order there is a risk the migration will fail and a complete product will not be deployed.
+
+#### Risk Mitigation ####
+The migration will be conducted via an automated orchestration tool to ensure the steps and set in a immutable order. Automated tests will also evaluated and report on the success of the migration
+
+With orchestration risk, the issue occurs when the processes of data migration are not performed in order. The order of data migration is extremely important, especially since there are varied dependencies between the various business objects.
+
+### Reputation Risks ###
+Data Services reputation for supporting such service could be damaged if expectation concerning downtime, recovery, data completeness, data purity and system completeness is not meet. 
+
+#### Risk Mitigation ####
+Having in place and following the Spatial Solutions framework will go a long way towards managing expectations (e.g. proposals, designs and points of failure). Following modern DevOps practises will support the delivery of a robust product. 
+
+### Compatibility Risks ###
+The Target will be running a more modern version of PostgreSQL and PostGIS. This raises a risk that some functionality the NGZB database relies on may be no longer supported
+
+#### Risk Mitigation ####
+A proactive approach to migration will see the detailed design consider compatibility. Post migration automated and user tests will ensure the databases correct operation. 
+ 
+
 
 ### Security ###
+DMZ
 ### Roles and Responsibilities ###
 | Role                         |                                 |
 | -----------------------------|---------------------------------|

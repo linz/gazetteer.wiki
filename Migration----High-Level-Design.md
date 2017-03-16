@@ -139,8 +139,8 @@ Currently the web application's database has direct connectivity via the DMZ to 
 | Automation                     | Simon Planzer (Spatial Analyst) |
 | Documentation                  | Simon Planzer (Spatial Analyst) |         
 | User Acceptance                | NZGB Resource                   |
-| Fire wall configuration        | Datacomm                        |
-| Supplier of hardware resource  | Datacomm                        |
+| Fire wall configuration        | Datacom                         |
+| Supplier of hardware resource  | Datacom                         |
 
 ## Cost Estimate ##
 **??? UNSURE

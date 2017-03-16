@@ -39,7 +39,7 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 ## Constraints ##
 * A number of large projects are occurring at same time as the proposed NZGB Gazetteer Database Migration. 
  * This includes the LDS migration project that requires the same Spatial Architect resource. This project will require ~ 5 days of the Spatial Architect time over March / April
- * NO NZGB resources are available in March. However the NZGB resource are not expected to be required until April. 
+ * No NZGB resources are available in March. However the NZGB resource are not expected to be required until April. 
  * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April. 
 
 
@@ -48,65 +48,37 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 
 ## Risks ##
 
+## Principles ## 
+
+The target solution will follow agile, iterative processes and selected modern DevOps practices, such as automated provisioning, deployment and testing.
+
 ## Architectural View ##
+
 ### Current Operating Model ###
 
-The database is currently deployed via a [bash script](https://github.com/linz/gazetteer/blob/master/src/sql/install.sh). This script runs a series of .sql files that builds the database objects and sets permissions within a target PostgreSQL host. 
+The NZGB database is currently operating on a datacom server (Windows 2003) with PostgreSQL (8.4) installed. 
 
-At some stage the gazetteer database was extended to support the [web map application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT). This web app component is deployed via another bash script that adds new database objects and updates permissions. 
+Any deployment using the current state involves a lot of manual steps executed by the administrator. See Below
+ 
 
 current-state
 [[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
-_Diagram: Current state of NZGB Database Deployment_
-
-
-#### Interface Configuration ####
-
-- as per [INSTALLATION](https://github.com/linz/gazetteer/blob/master/INSTALLATION)
-* The installation requires that the sqlalchemy and geoalchemy modules are installed into 
-python.  
-
-Several files need updating to include database strings etc.  These include:
-
-src/NZGBplugin/Plugin.py <server> is url of the web server from which the plugin is delivered
-src/gazetteer/gazetteer_roles.sql  '*******' is a password by the "web application" 
-   (not part of this repository)
-src/setenv.sh Install the credentials for dev, uat, and prod databases
-
-
-
-
-currently there is no prescribed method for data migration. 
-
-* interface configuration
-
-Any current database deploy would involve running the bash script to install the database and then performing a manual dump and restore into the new database.
+_Diagram: Current state of NZGB Database Deployment. Note the many manual steps as illustrated by the system administrator. _
 
 
 ### Future Operating Model ###
 
-(Why) rapid recovery, simple (one cmd) future install repeat-ability, verified db / data state
-
-* Automated Deploy
- * Vagrant to provision environment to install database into
- * Ansible database deploy
- * Migrate current data to new database (extract and load data)
- * interface configuration 
- * Web front end firewalls and configuration
- * Automated test - verify new database completeness 
- * Automated test - verify migrated completeness and accuracy
-* QGIS plugin config
-* Web-app config
+The future state is to follow modern DevOps practises such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migration with ease.  
 
 
+#### Recovery ####
+A process for taking and storing back ups for recovery will be developed.  
 
+The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are established.
 
- * recovery
-
-* Requirements
-* Risk
-* Security
-* Roles and Responsibilities 
+### Risk ###
+### Security ###
+### Roles and Responsibilities ###
 
 
 

@@ -13,6 +13,9 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * DevOps: combination of cultural philosophies, practices, and tools that increases an organisation’s ability to deliver applications and services delivery at high velocity and quality
 * Land Information New Zealand (LINZ): (Māori: Toitū Te Whenua) is the public service department of New Zealand charged with geographical information and surveying functions as well as handling land titles, and managing Crown land and property
 * LINZ Data Service (LDS): LINZ web data publishing service
+* Recovery Point Objective (RPO): The age of files that must be recovered from backup storage for normal operations to resume if a computer, system, or network goes down as a result of a hardware, program, or communications failure
+* Recovery Time Objective (RTO): The targeted duration of time and a service level within which a business process must be restored after a disaster (or disruption) in order to avoid unacceptable consequences associated with a break in business continuity.
+
 
 
 ## Roles ##
@@ -70,18 +73,22 @@ _Diagram: Current state of NZGB Database Deployment. Note the many manual steps 
 
 The future state is to follow modern DevOps practises such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migration with ease.  
 
+This will see a process that will run an entire migration with a single command. An automation tool will orchestrate the provisioning of an operating environment, deployment of database and verification of the system.
 
 #### Recovery ####
-A process for taking and storing back ups for recovery will be developed.  
+A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  
 
-The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are established.
+The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
 
 ### Risk ###
 ### Security ###
 ### Roles and Responsibilities ###
-
-
-
+| Role                         |                                 |
+| -----------------------------|---------------------------------|
+| Technical lead               | Ivan Mincik (Spatial Architect) |   
+| Automation                   | Simon Planzer (Spatial Analyst) |
+| Documentation                | Simon Planzer (Spatial Analyst) |         
+| User Acceptance              | NZGB Resource                   |
 
 
 

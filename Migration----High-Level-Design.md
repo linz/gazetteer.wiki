@@ -55,7 +55,7 @@ The target solution will follow agile, iterative processes and selected modern D
 
 ### Current Operating Model ###
 
-The NZGB database is currently operating on a datacom server (Windows 2003) with PostgreSQL (8.4) installed. 
+The NZGB database is currently operating on a datacom server (Windows 2003) with PostgreSQL (8.4) installed. The NZGB database is part of a cluster of databases on this server. 
 
 Any deployment using the current state involves a lot of manual steps executed by the administrator. See Below
  

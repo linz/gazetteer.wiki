@@ -7,10 +7,10 @@ The New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB) PostgreSQL d
 
 The NZGB Gazetteer database must be migrated from the old production server as this server is to be decommissioned. The server (Windows 2003) and PostgreSQL (8.4) instance on this server are well past end of life for vendor support. This can cause both operational and security support problems. 
 
-The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database base, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure robustness in migration the process.
+The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure robustness in migration process.
 
 ## Terminology ##
-* Demilitarized Zone (DMZ): separate sub-network that contains and exposes an organization's external-facing services to a usually larger and untrusted network, usually the Internet for purpose security risks mitigation
+* Demilitarized Zone (DMZ): separate sub-network that contains and exposes an organization's external-facing services to a usually larger and untrusted network, usually the Internet for thr purpose of security risks mitigation
 * DevOps: combination of cultural philosophies, practices, and tools that increases an organisation’s ability to deliver applications and services delivery at high velocity and quality
 * Land Information New Zealand (LINZ): (Māori: Toitū Te Whenua) is the public service department of New Zealand charged with geographical information and surveying functions as well as handling land titles, and managing Crown land and property
 * LINZ Data Service (LDS): LINZ web data publishing service
@@ -25,10 +25,10 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB):  New Zealand’s national place naming authority responsible for official place names in New Zealand, its offshore islands and continental shelf, and the Ross Dependency of Antarctica.
 
 ## Requirements ##
-*  The LINZ’s **Spatial Solution Development Lifecycle** will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
+*  The LINZ’s **Spatial Solution Development Lifecycle frame** is to be followed to ensure modern DevOps practises are employed and ensure a robust project management framework. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
 *  The **data migration must be lossless and non-corrupting**. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by **automated tests** to be complete and without any corruption. 
-* The newly built database must be complete. The migration must be verified by means of **automated test** all all database objects (e.g. table, columns, sequences, indices, etc.) have been assembled and assembled correctly.
-* **Current database access must be maintained**. The NZGB QGIS plugin and NZGB Place name web app must have the same level of access to the database as granted on the current server. Data Services will support the configuration of these applications. 
+* The newly built **database must be complete**. The migration must be verified by means of **automated test** and confirm all database objects (e.g. table, columns, sequences, indices, etc.) have been assembled and assembled correctly.
+* **Current database access must be maintained**. The NZGB QGIS plugin and NZGB Place name web app must have the same level of access to the database as granted on the current server. Data Services will support the **configuration of interfaces**. 
 * **Users roles** must be migrated
 * Once the new system is stood up, data must be **backed up at intervals agreed with the business owner (TBC)** 
 * The entire system is **recoverable (Disaster Recovery) within a time as agree with the business owner (TBC)**. 
@@ -38,7 +38,7 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * CSV files **downloads from the webapp and LDS** will continue to operate as they did pre-migration.
 
 ## Constraints ##
-* A number of large projects are occurring at same time as the proposed NZGB Gazetteer Database Migration. 
+A number of large projects are occurring at same time as the proposed NZGB Gazetteer Database Migration. 
  * This includes the LDS migration project that requires the same Spatial Architect resource. This project will require ~ 5 days of the Spatial Architect time over March / April
  * No NZGB resources are available in March. However the NZGB resource are not expected to be required until April. 
  * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April. 

@@ -55,14 +55,22 @@ The target solution will follow agile, iterative processes and selected modern D
 
 ### Current Operating Model ###
 
-The NZGB database is currently operating on a datacom server (Windows 2003) with PostgreSQL (8.4) installed. The NZGB database is part of a cluster of databases on this server. 
+The NZGB database is currently operating on a datacom server (Windows 2003) with PostgreSQL (8.4) installed. As typical with LINZ's current state, the NZGB database is deployed into an existing databases cluster on this server. 
 
-Any deployment using the current state involves a lot of manual steps executed by the administrator. See Below
+Any deployment using the current state involves a lot of manual steps executed by the administrator, see Below
  
 
-current-state
 [[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
-Diagram: Current state of NZGB Database Deployment. Note; the many manual steps as illustrated by the system administrator.
+Diagram: Current state of NZGB Database Deployment. Note; the many manual steps as illustrated by the system administrator. Also note; there is no step included for provisioning as current LINZ databases are typically installed into existing database clusters
+
+#### Current Operating Model Botheration ####
+
+Botheration
+* **Time / Effort:** Current Migration requires a large effort and over sight from the system administrator. 
+* **Orchestration**:As each step is initiated by the administrator there is high orchestration risk, whereby migration steps may not be performed in order resulting in a failed migration. each fail migration exasperates the above botheration.
+* **System Verification:** The current migration process does not include test automation. This leads to a product of which the state can not be verified. 
+ 
+
 
 
 ### Future Operating Model ###
@@ -89,6 +97,8 @@ The database is an important tool of the NZGB. prolonged down time will impact o
 
 #### Risk Mitigation ####
 By employing modern DevOps practises, the database can easily be assembled, data migrated, have the state verified and then be destroyed. This process can be performed many times over with the current production database continuing its operation. Therefore not until Data Services has thoroughly tested the process will they then ask the NZGB to cease interaction with the current database will the migration occurs and the interfaces are reconfigured to use the new database. It is expected will take a few hours to migrate but then the service will also be down for 1-2 days while user cetacean testing is undertaken. 
+
+### Target Application Parameterization Risks ###
 
 ### Interference Configuration Risk ###
 Failed interface configuration will see the QGIS plugin and or web application unable to communicate with the database. 

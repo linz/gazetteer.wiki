@@ -18,14 +18,11 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * Recovery Time Objective (RTO): The targeted duration of time and a service level within which a business process must be restored after a disaster (or disruption) in order to avoid unacceptable consequences associated with a break in business continuity.
 
 
-
 ## Roles ##
 
 * Datacom (DC): New Zealand based company contracted as LINZ main IT services vendor
 * LINZ Data Services Group (DS): LINZ business group responsible for managing and providing support to Data Publishing Pipelines and steering LDS operations and supporting contracts. LINZ's Agency LDS Owner and Agency LDS Administrator roles belongs to this group
 * New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB):  New Zealand’s national place naming authority responsible for official place names in New Zealand, its offshore islands and continental shelf, and the Ross Dependency of Antarctica.
-
-
 
 ## Requirements ##
 *  The LINZ’s **Spatial Solution Development Lifecycle** will be followed to ensure modern DevOps practises are employed. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
@@ -48,9 +45,6 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 
 
 ## Assumptions ##
-
-
-## Risks ##
 
 ## Principles ## 
 
@@ -82,7 +76,6 @@ A process for taking and storing back ups for recovery will be developed and dep
 The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
 
 ## Risk ##
- 
 
 ### Data Loss Risk ###
 There is risk that during migration data could be lost.
@@ -126,13 +119,16 @@ A proactive approach to migration will see the detailed design consider compatib
 
 ### Security ###
 DMZ
+...?
 ### Roles and Responsibilities ###
-| Role                         |                                 |
-| -----------------------------|---------------------------------|
-| Technical lead               | Ivan Mincik (Spatial Architect) |   
-| Automation                   | Simon Planzer (Spatial Analyst) |
-| Documentation                | Simon Planzer (Spatial Analyst) |         
-| User Acceptance              | NZGB Resource                   |
+| Role                           |                                 |
+| -------------------------------|---------------------------------|
+| Technical lead                 | Ivan Mincik (Spatial Architect) |   
+| Automation                     | Simon Planzer (Spatial Analyst) |
+| Documentation                  | Simon Planzer (Spatial Analyst) |         
+| User Acceptance                | NZGB Resource                   |
+| Fire wall configuration        | Datacomm                        |
+| Supplier of hardware resource  | Datacomm                        |
 
 
 
@@ -140,3 +136,6 @@ DMZ
 
 
 ## Cost Estimate ##
+??? UNSURE
+??? Who contributes to the current solution
+??? If there are costs how are these divided under Data Services spatial database support offering

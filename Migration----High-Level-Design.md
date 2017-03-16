@@ -127,12 +127,12 @@ The Target will be running a more modern version of PostgreSQL and PostGIS. This
 A proactive approach to migration will see the detailed design consider compatibility. Reactionary - Post migration automated tests will ensure the databases correct operation. 
  
 
-### Security ###
+## Security ##
 Currently the web application's database has direct connectivity via the DMZ to the production database. This will most likely also be the case with the future state.
 
 **IVAN, ANY THING ELSE ???**
 
-### Roles and Responsibilities ###
+## Roles and Responsibilities ##
 | Role                           |                                 |
 | -------------------------------|---------------------------------|
 | Technical lead                 | Ivan Mincik (Spatial Architect) |   

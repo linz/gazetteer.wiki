@@ -65,19 +65,17 @@ Diagram: Current state of NZGB Database Deployment. Note; the many manual steps 
 
 #### Current Operating Model Botheration ####
 
-Botheration
+**Botheration:**
 * **Time / Effort:** Current Migration requires a large effort and over sight from the system administrator. 
-* **Orchestration**:As each step is initiated by the administrator there is high orchestration risk, whereby migration steps may not be performed in order resulting in a failed migration. each fail migration exasperates the above botheration.
+* **Orchestration**: As each step is initiated by the administrator there is high orchestration risk, whereby migration steps may not be performed in order resulting in a failed migration. Each failed migration exasperates the above botheration.
 * **System Verification:** The current migration process does not include test automation. This leads to a product of which the state can not be verified. 
  
 
-
-
 ### Future Operating Model ###
 
-The future state is to follow modern DevOps practises such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migration with ease.  
+The future state is to follow modern DevOps practises such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migrations with ease.  
 
-This will see a process that will run an entire migration with a single command. An automation tool will orchestrate the provisioning of an operating environment, deployment of database and verification of the system.
+The future product will see a process that will run an entire migration with a single command. This will be achieved by an automation tool that will orchestrate the provisioning of an operating environment, deployment of the database, migration of data and verification of the system.
 
 #### Backup and Disaster Recovery ####
 A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  

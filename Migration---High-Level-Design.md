@@ -66,7 +66,7 @@ Any deployment using the current state involves a lot of manual steps executed b
 
 current-state
 [[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
-_Diagram: Current state of NZGB Database Deployment. Note the many manual steps as illustrated by the system administrator. _
+Diagram: Current state of NZGB Database Deployment. Note; the many manual steps as illustrated by the system administrator.
 
 
 ### Future Operating Model ###
@@ -75,12 +75,18 @@ The future state is to follow modern DevOps practises such as employing tools fo
 
 This will see a process that will run an entire migration with a single command. An automation tool will orchestrate the provisioning of an operating environment, deployment of database and verification of the system.
 
-#### Recovery ####
+#### Backup and Disaster Recovery ####
 A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  
 
 The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
 
 ### Risk ###
+
+#### Data lose ####
+##### Risk Mitigation #####
+
+Orchestration Risk
+
 ### Security ###
 ### Roles and Responsibilities ###
 | Role                         |                                 |

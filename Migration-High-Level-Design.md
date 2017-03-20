@@ -42,10 +42,10 @@ A number of large projects are occurring at same time as the proposed NZGB Gazet
  * This includes the LDS migration project that requires the same Spatial Architect resource. The NZGB Gazetteer database migration project will require ~ 5 days of the Spatial Architect time over March / April
  * No NZGB resources are available in March. However, the NZGB resource are not expected to be required until April. 
  * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April. 
- * Provisioning scripts on DC hardware will most have to be run by DC staff. This will most likely follow the usual DC waiting times
+Provisioning scripts on DC hardware will most have to be run by DC staff. This will most likely follow the usual DC waiting times
 
 ## Assumptions ##
-It is assumed that Datacom has the resources, will and capability to support modern Devops provisioning and deployment.
+It is assumed that Datacom is keen to support modern Devops provisioning and deployment.
 
 ## Principles ## 
 
@@ -64,23 +64,29 @@ Any deployment using the current state involves a lot of manual steps executed b
 Diagram: Current state of NZGB Database deployment. Note; the many manual steps as illustrated by the system administrator. Also note; there is no step included for provisioning as current LINZ databases are typically installed into existing database clusters
 
 #### Current Operating Model Botheration ####
+Database deployment and data migration is far more complex than need be. Below are issues with the current operating model
 
 **Botheration:**
 * **Time / Effort:** Current Migration requires a large effort and over sight from the system administrator. 
 * **Orchestration**: As each step is initiated by the administrator there is high orchestration risk whereby migration steps may not be performed in order resulting in a failed migration. Each failed migration exasperates the above botheration.
 * **System Verification:** The current migration process does not include test automation. This leads to a product of which the state can not be easily verified. 
- 
+* **Development:** Without having an easy to install NZGB Gazetteer Database, further development of the database and its interfaces as well as subsequent testing is much more difficult as manual installs do not integrate with modern development practises and tools. 
 
 ### Future Operating Model ###
 
-The future state is to follow modern DevOps practices such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migrations with ease.  
+The future state is to follow modern DevOps practices including the employment of orchestration tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migrations with ease and without ambiguity.  
 
-The future product will see a process that will run an entire migration with a minimal commands (ideally one, but no more than three). This will be achieved by an automation tool that will orchestrate the provisioning of an operating environment, deployment of the database, migration of data and verification of the system.
+Automated testing will be applied where possible. Automated testing will verify the state of the database, completeness and quality of migrated data. Automated tests will be run at high frequency through out the development of the product via Continuous Integration tools.  
+
+The final product will see a process that will run an entire migration with a minimal user input commands (ideally one, but no more than three) and report on the state of the migrated product.
 
 #### Backup and Disaster Recovery ####
 A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  
 
 The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
+
+#### Supporting Future Development ####
+While this project is to only develop a process to migrate the NZGB Gazetteer database and data, the product will have the benefit of making future development more straight forward and robust. This is as the new process for development will allow for quick, simple deployment and the integration with modern DevOps tools such as (CI)
 
 ## Risk ##
 

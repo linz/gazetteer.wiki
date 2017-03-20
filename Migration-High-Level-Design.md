@@ -7,10 +7,10 @@ The New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB) PostgreSQL d
 
 The NZGB Gazetteer database must be migrated from the old production server as this server is to be decommissioned. The server (Windows 2003) and PostgreSQL (8.4) instance on this server are well past end of life for vendor support. This can cause both operational and security support problems. 
 
-The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure robustness in migration process.
+The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintaining the database, 2) a [web application](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names#zoom=0&lat=-41.14127&lon=172.5&layers=BTTT) where the data is published, displayed and made available to the public. This project concerns the migration of the NZGB Gazetteer Database to a new operating environment and the configuration of the interfaces. The migration will focus on DevOps methodology such as automated deployment and testing to ensure robustness in the migration process.
 
 ## Terminology ##
-* Demilitarized Zone (DMZ): separate sub-network that contains and exposes an organization's external-facing services to a usually larger and untrusted network, usually the Internet for thr purpose of security risks mitigation
+* Demilitarized Zone (DMZ): separate sub-network that contains and exposes an organization's external-facing services to a usually larger and untrusted network, usually the Internet for the purpose of security risks mitigation
 * DevOps: combination of cultural philosophies, practices, and tools that increases an organisation’s ability to deliver applications and services delivery at high velocity and quality
 * Land Information New Zealand (LINZ): (Māori: Toitū Te Whenua) is the public service department of New Zealand charged with geographical information and surveying functions as well as handling land titles, and managing Crown land and property
 * LINZ Data Service (LDS): LINZ web data publishing service
@@ -25,7 +25,7 @@ The database has two main interfaces. 1) NZGB Gazetteer QGIS Plugin for maintain
 * New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa (NZGB):  New Zealand’s national place naming authority responsible for official place names in New Zealand, its offshore islands and continental shelf, and the Ross Dependency of Antarctica.
 
 ## Requirements ##
-*  The LINZ’s [Spatial Solution Development Lifecycle framework](https://github.com/linz/data-services-upgrade/wiki/Spatial-Solutions-Framework) ** is to be followed to ensure modern DevOps practises are employed and ensure a robust project management framework. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
+*  LINZ’s [Spatial Solution Development Lifecycle framework](https://github.com/linz/data-services-upgrade/wiki/Spatial-Solutions-Framework) is to be followed to ensure modern DevOps practises are employed and ensure a robust project management framework. The rationale of this chosen method of implementation is focused on handing the NZGB team a quality, maintainable, database while using Data Services time most efficiently
 *  The **data migration must be lossless and non-corrupting**. The data being migrated is of great national significance and it is of the upmost importance all migrated data is verified by **automated tests** to be complete and without any corruption. 
 * The newly built **database must be complete**. The migration must be verified by means of **automated test** and confirm all database objects (e.g. table, columns, sequences, indices, etc.) have been assembled and assembled correctly.
 * **Current database access must be maintained**. The NZGB QGIS plugin and NZGB Place name web app must have the same level of access to the database as granted on the current server. Data Services will support the **configuration of interfaces**. 
@@ -42,7 +42,7 @@ A number of large projects are occurring at same time as the proposed NZGB Gazet
  * This includes the LDS migration project that requires the same Spatial Architect resource. The NZGB Gazetteer database migration project will require ~ 5 days of the Spatial Architect time over March / April
  * No NZGB resources are available in March. However, the NZGB resource are not expected to be required until April. 
  * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April. 
-
+ * Provisioning scripts on DC hardware will most have to be run by DC staff. This will most likely follow the usual DC waiting times
 
 ## Assumptions ##
 It is assumed that Datacom has the resources, will and capability to support modern Devops provisioning and deployment.
@@ -61,21 +61,21 @@ Any deployment using the current state involves a lot of manual steps executed b
  
 
 [[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
-Diagram: Current state of NZGB Database Deployment. Note; the many manual steps as illustrated by the system administrator. Also note; there is no step included for provisioning as current LINZ databases are typically installed into existing database clusters
+Diagram: Current state of NZGB Database deployment. Note; the many manual steps as illustrated by the system administrator. Also note; there is no step included for provisioning as current LINZ databases are typically installed into existing database clusters
 
 #### Current Operating Model Botheration ####
 
 **Botheration:**
 * **Time / Effort:** Current Migration requires a large effort and over sight from the system administrator. 
-* **Orchestration**: As each step is initiated by the administrator there is high orchestration risk, whereby migration steps may not be performed in order resulting in a failed migration. Each failed migration exasperates the above botheration.
-* **System Verification:** The current migration process does not include test automation. This leads to a product of which the state can not be verified. 
+* **Orchestration**: As each step is initiated by the administrator there is high orchestration risk whereby migration steps may not be performed in order resulting in a failed migration. Each failed migration exasperates the above botheration.
+* **System Verification:** The current migration process does not include test automation. This leads to a product of which the state can not be easily verified. 
  
 
 ### Future Operating Model ###
 
-The future state is to follow modern DevOps practises such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migrations with ease.  
+The future state is to follow modern DevOps practices such as employing tools for automated deployment and testing. This will mean Data Service can be far more confident in the product, recover from disaster rapidly and perform future migrations with ease.  
 
-The future product will see a process that will run an entire migration with a single command. This will be achieved by an automation tool that will orchestrate the provisioning of an operating environment, deployment of the database, migration of data and verification of the system.
+The future product will see a process that will run an entire migration with a minimal commands (ideally one, but no more than three). This will be achieved by an automation tool that will orchestrate the provisioning of an operating environment, deployment of the database, migration of data and verification of the system.
 
 #### Backup and Disaster Recovery ####
 A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  
@@ -94,10 +94,10 @@ Automated data migration tests will be performed to grantee completeness
 The database is an important tool of the NZGB. Prolonged down time will impact on their ability to undertake there statuary obligations. 
 
 #### Risk Mitigation ####
-By employing modern DevOps practises, the database can easily be assembled, data migrated, have the state verified and then be destroyed. This process can be performed many times over with the current production database continuing its operation. Therefore not until Data Services has thoroughly tested the process will the NZGB be asked to cease interaction with the current database while the migration occurs and the interfaces are reconfigured to use this new database. It is expected to take a few hours to migrate but then the service will also be down for 1-2 days while user acceptance testing is undertaken. 
+By employing modern DevOps practises, the database can easily be assembled, data migrated, have the state verified and then be destroyed. This process can be performed many times over with the current production database continuing its operation. Therefore not until Data Services has thoroughly tested the process will the NZGB be asked to cease interaction with the current database while the migration occurs and the interfaces are reconfigured to use this new database. It is expected to take a few hours to migrate however the service will be down for 1-2 days while user acceptance testing is undertaken. 
 
 ### Target Application Parameterisation Risks ###
-If the target application changes during migration and it becomes incompatible to the migrated data.
+If the target application changes during migration it could become incompatible with the migrated data.
 
 #### Risk Mitigation ####
 Automated tests will validate the database assembly
@@ -106,7 +106,7 @@ Automated tests will validate the database assembly
 Failed interface configuration will see the QGIS plugin and or web application unable to communicate with the database. 
 
 #### Risk Mitigation ####
-Before the production / 'go live' migration is undertaken test migrations will be performed that will included system configuration tests. 
+Before the production / 'go live' migration is undertaken, test migrations will be performed that will included system configuration tests. 
 
 ### Orchestration Risk ###
 If the migration steps are performed out of order there is a risk the migration will fail and a complete product will not be migrated.
@@ -139,7 +139,6 @@ Currently the web application's database has direct connectivity via the DMZ to 
 | Automation                     | Simon Planzer (Spatial Analyst) |
 | Documentation                  | Simon Planzer (Spatial Analyst) |         
 | User Acceptance                | NZGB Resource                   |
-| Fire wall configuration        | Datacom                         |
 | Supplier of hardware resource  | Datacom                         |
 
 ## Cost Estimate ##

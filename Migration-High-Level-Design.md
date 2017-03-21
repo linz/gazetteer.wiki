@@ -142,7 +142,7 @@ Currently the web application's database has direct connectivity via the DMZ to 
 | Role                           |                                 |
 | -------------------------------|---------------------------------|
 | Technical lead                 | Ivan Mincik (Spatial Architect) |   
-| Project Manager                | TO DO *???*                     |  
+| Project Manager                | TO DO **???**                   | 
 | Automation                     | Simon Planzer (Spatial Analyst) |
 | Documentation                  | Simon Planzer (Spatial Analyst) |         
 | User Acceptance                | NZGB Resource                   |

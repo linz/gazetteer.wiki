@@ -83,7 +83,7 @@ The final product will see a process that will run an entire migration with a mi
 #### Backup and Disaster Recovery ####
 A process for taking and storing back ups for recovery will be developed and deployed as part of the migration.  
 
-The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  deign phase once data volumes are understood.
+The recovery point objective (RPO) and  Recovery Time Objective (RTO) metrics will be established in the detailed  design phase once data volumes are understood. 
 
 #### Supporting Future Development ####
 While this project is to only develop a process to migrate the NZGB Gazetteer database and data, the product will have the benefit of making future development more straight forward and robust. This is as the new process for development will allow for quick, simple deployment and the integration with modern DevOps tools such as (CI)
@@ -142,12 +142,13 @@ Currently the web application's database has direct connectivity via the DMZ to 
 | Role                           |                                 |
 | -------------------------------|---------------------------------|
 | Technical lead                 | Ivan Mincik (Spatial Architect) |   
+| Project Manager                | TO DO *???*                     |  
 | Automation                     | Simon Planzer (Spatial Analyst) |
 | Documentation                  | Simon Planzer (Spatial Analyst) |         
 | User Acceptance                | NZGB Resource                   |
 | Supplier of hardware resource  | Datacom                         |
 
 ## Cost Estimate ##
-**??? UNSURE
-??? Who contributes to the current solution
-??? If there are costs how are these divided under Data Services spatial database support offering**
+**??? I Am UNSURE What is required here**
+A statement about DS contuing  to cover costs?
+As JP has recently outlined - there are currently no funds provided by the NZGB to support such services.

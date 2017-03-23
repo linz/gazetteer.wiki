@@ -60,7 +60,7 @@ The NZGB database is currently operating on a datacom server (Windows 2003) with
 Any deployment using the current state involves a lot of manual steps executed by the administrator, see Below
  
 
-[[https://github.com/linz/gazetteer/blob/1-deployment/deployment/doc/Migration_Curr_state.png]]
+[[https://github.com/linz/gazetteer/blob/master/image/Migration_Curr_state.png]]
 Diagram: Current state of NZGB Database deployment. Note; the many manual steps as illustrated by the system administrator. Also note; there is no step included for provisioning as current LINZ databases are typically installed into existing database clusters
 
 #### Current Operating Model Botheration ####

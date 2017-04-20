@@ -68,7 +68,7 @@ maintenance and future development.
   all migrated data is verified by **automated tests** to be complete and
   without any corruption.
 * The newly built **database must be complete**. The migration must be verified
-  by means of **automated test** and confirm all database objects (e.g. table,
+  by means of **aut`omated test** and confirm all database objects (e.g. table,
   columns, sequences, indexes, user roles, etc.) have been assembled and
   assembled correctly.
 * **Database access for NZGB QGIS Plugin and NZGB Place Names Web Application
@@ -87,13 +87,9 @@ maintenance and future development.
   documented**.
 
 ## Constraints
-TODO: I am not sure if all of these points are valid
 
-A number of large projects are occurring at same time as the proposed NZGB Gazetteer Database Migration that have the potential to limit available human resources.
- * This includes the LDS migration project that requires the same Spatial Architect resource. The NZGB Gazetteer database migration project will require ~ 5 days of the Spatial Architect time over March / April
- * No NZGB resources are available in March. However, the NZGB resource are not expected to be required until April.
- * The Primary NZGB user acceptance tester resource (the project will require ~2 days user testing) is not available in April. It has been communicated other NZGB staff can step in if user testing is required in the month of April.
-* Provisioning scripts on DC hardware will most have to be run by DC staff. This will most likely follow the usual DC waiting times
+* NZGB resources must be available to support project design and testing.
+
 
 ## Assumptions
 It is assumed that Datacom is keen and capable to support automated deployment.
@@ -106,52 +102,26 @@ There is risk that during migration data could be lost.
 Automated data migration tests will be performed to guarantee data completeness.
 
 ### Extended Downtime Risk
-The database is an important tool of the NZGB. Prolonged down time will impact
-on their ability to undertake there statuary obligations.
+The database is an important tool of the NZGB. An unexpected prolonged down time
+will impact their ability to undertake their statutory obligations.
 
 #### Risk Mitigation
-By employing modern DevOps practises, the database can easily be assembled, data
-migrated, have the state verified and then be destroyed. This process can be
-performed many times over with the current production database continuing its
-operation. Therefore not until Data Services has thoroughly tested the process
-will the NZGB be asked to cease interaction with the current database while the
-migration occurs and the interfaces are reconfigured to use this new database.
-It is expected to take a few hours to migrate however the service will be down
-for 1-2 days while user acceptance testing is undertaken.
-
-### Target Application Parameterisation Risks
-If the target application changes during migration it could become incompatible
-with the migrated data.
-
-#### Risk Mitigation
-Automated tests will validate the database assembly
-
-### Interference Configuration Risk
-Failed interface configuration will see the QGIS plugin and or web application
-unable to communicate with the database.
-
-#### Risk Mitigation
-Before the production / 'go live' migration is undertaken, test migrations will
-be performed that will included system configuration tests.
-
-### Orchestration Risk
-If the migration steps are performed out of order there is a risk the migration
-will fail and a complete product will not be migrated.
+By employing automated deployment and robust automated testing we can be sure
+of a successful deployment.
 
 #### Risk Mitigation
 The migration will be conducted via an automated orchestration tool to ensure
 the steps are set in a immutable order. Automated tests will also evaluated and
-report on the success of the migration
+report on the success of the migration.
 
 ### Compatibility Risks
 The Target Solution will be running a more recent version of PostgreSQL and
 PostGIS. This raises a risk that some functionality the NGZB database relies on
-may be no longer supported
+may be no longer supported.
 
 #### Risk Mitigation
-A proactive approach to migration will see the detailed design consider
-compatibility. Reactionary - Post migration automated tests will ensure the
-databases correct operation.
+Atuomated tests will ensure all functionality is operating as expected within
+the new environment.
 
 ## Principles
 The target solution will follow agile, iterative processes and selected modern
@@ -163,14 +133,18 @@ DevOps practices, such as automated provisioning, deployment and testing.
 #### Description
 NZGB Gazetteer system is built from three main components:
 
-* **NZGB Gazetteer Database:** Gazetteer storage
-* **NZGB Gazetteer QGIS Plugin:** data editing and maintenance interface
-* [NZGB Place Names Web Application: ](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names) public user interface
+* **NZGB Gazetteer Database:** Data store for New Zealand place name information
+including a record of decsions and a history of database data change. A web
+schema also holds a subset of this information in the format as required by
+the web application
+* **NZGB Gazetteer QGIS Plugin:** Data editing and maintenance interface. The
+plugin connects to the NZGB Gazetteer database and edits the data stored in
+the database.
+* [NZGB Place Names Web Application: ](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names) public user interface.
 
-TODO: add description of all Gazetteer system components
+![current-state-database-deployment](images/gazetteer_components.png)
 
-TODO: Current state Gazetteer diagram containing all components, data flow,
-      connections, protocols and network configuration
+Diagram: NZGB Gazetteer Database components
 
 #### NZGB Gazetteer Database
 The NZGB Gazetteer Database is currently operating on shared Windows 2003 server
@@ -196,24 +170,24 @@ TODO: description of NZGB Place Names Web Application
 
 ### Target Operating Model
 #### Description
-The future state is to follow modern DevOps practices including the employment
-of orchestration tools for automated deployment and testing. This will mean Data
-Service can be far more confident in the product, recover from disaster rapidly
-and perform future migrations with ease and without ambiguity.  
+The objective is to move the NZGB Gazetteer Database from the old server to a
+new operating environment by utilising modern DevOps practices including the
+use of orchestration tools for automated deployment and testing.
 
-Automated testing will be applied where possible. Automated testing will verify
-the state of the database, completeness and quality of migrated data. Automated
-tests will be run at high frequency through out the development of the product
-via Continuous Integration tools.  
+Automated testing will be applied where possible and will verify the state of
+the database, completeness and quality of migrated data. Automated tests will
+be ran at high frequency throughout the development of the product via Continuous Integration tools.  
 
-The final product will see a process that will run an entire migration with a
+The final product will see a process that will run an entire migration with
 minimal user input commands (ideally one, but no more than three) and report on
 the state of the migrated product.
+
+TODO: Diagram
 
 #### Roles and Responsibilities
 List of roles and responsibilities in logical order using RACI Matrix:
 
-TODO: add QGIS Plugin and Web Application
+TODO: Gazetteer Development ?
 
 | Activity                                           | DC | DS | NZGB |
 |----------------------------------------------------|----|----|------|
@@ -222,6 +196,8 @@ TODO: add QGIS Plugin and Web Application
 | Gazetteer Database                                 | I  | R  | I    |
 | Gazetteer Database monitoring                      | R  | I  | I    |
 | Gazetteer Database backup and restore              | R  | A  | I    |
+| QGIS Plugin configuration                          |    | R  | I    |
+| Web Application configuration                      | R  | A  | I    |
 
 #### Availability, Backup and Disaster Recovery
 Gazetteer Database service high availability is not implemented.
@@ -234,12 +210,6 @@ Point-in-time disaster recovery process (PITR) is fully automated and can be
 executed manually to restore data to any time between last full backup and time
 of disaster event. PITR functionality is implemented using WAL archives.
 
-#### Supporting Future Development
-While this project is to only develop a process to migrate the NZGB Gazetteer
-database and data, the product will have the benefit of making future
-development more straight forward and robust. This is as the new process for
-development will allow for quick, simple deployment and the integration with
-modern DevOps tools such as (CI)
 
 #### Security
 Currently the web application's database has direct connectivity via the DMZ to
@@ -270,11 +240,23 @@ List of required actions in logical order:
 #### Decommissioned Servers
 List of servers to be decommissioned:
 
+TODO: This repo is public. DO we want to place a server name here??
+
 | Server Name | Description                                  |
 |-------------|----------------------------------------------|
 | TODO        | TODO                                         |
 
 #### Cost Estimate
-**??? I Am UNSURE What is required here**
-A statement about DS contuing  to cover costs?
-As JP has recently outlined - there are currently no funds provided by the NZGB to support such services.
+
+##### One-off Costs
+The service provider may potentailly provision the oprating environment and
+deploy the database on our behalf. There would be a one-off cost associated with
+this estimated at approximately $xxxxx
+
+##### Ongoing Costs
+The only ongoing cost is that of running a server to host the database it is
+estimate that this would cost approximately $YYYYY per annum
+
+##### Total Costs
+The total estimate for the project at this early stage is therefore
+XXXXX + YYYYYY = ZZZZZZ

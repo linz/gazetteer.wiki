@@ -131,8 +131,8 @@ NZGB Gazetteer system is built from three main components:
 * **NZGB Gazetteer Database:** Data store for New Zealand place name information
 including a record of decsions and a history of database data change. A web
 schema also holds a subset of this information in the format as required by
-the web application. Data in the web app schema is periodically updated by NZGB staff using the publish data function in the administration tool (QGIS Plugin).
-This runs a custom stored databse procedure that updates the web app schema.
+the web application. Data in the web application schema is periodically updated by NZGB staff using the publish data function in the administration tool (QGIS Plugin).
+This runs a custom stored database procedure that updates the web app schema.
 * **NZGB Gazetteer QGIS Plugin:** Data editing and maintenance interface. The
 plugin connects to the NZGB Gazetteer database and allows the plugin's user to edit the data stored in this database. The connection to the NZGB Gazetteer database is via a Python/pg library that is passed the users AD creditials.
 * [NZGB Place Names Web Application: ](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names) Public user interface that allows the public to search and review official and non-official place name information. This is developed by Datacom. The NZGB Gazetteer Database schema to support this was developed in-house (LINZ). The web application is hosted in the DMZ and connects directly to the production database (server:prdgeo01).

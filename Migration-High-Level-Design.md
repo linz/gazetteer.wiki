@@ -88,8 +88,8 @@ maintenance and future development.
 
 ## Constraints
 
-* NZGB resources must be available to support project design and testing.
-
+NZGB resources are required to be avialble to support document reivew in the
+desing stage and testing of the migrated database.
 
 ## Assumptions
 It is assumed that Datacom is keen and capable to support automated deployment.
@@ -102,17 +102,12 @@ There is risk that during migration data could be lost.
 Automated data migration tests will be performed to guarantee data completeness.
 
 ### Extended Downtime Risk
-The database is an important tool of the NZGB. An unexpected prolonged down time
+The database is an important tool of the NZGB. An unexpected prolonged downtime
 will impact their ability to undertake their statutory obligations.
 
 #### Risk Mitigation
 By employing automated deployment and robust automated testing we can be sure
 of a successful deployment.
-
-#### Risk Mitigation
-The migration will be conducted via an automated orchestration tool to ensure
-the steps are set in a immutable order. Automated tests will also evaluated and
-report on the success of the migration.
 
 ### Compatibility Risks
 The Target Solution will be running a more recent version of PostgreSQL and
@@ -136,11 +131,11 @@ NZGB Gazetteer system is built from three main components:
 * **NZGB Gazetteer Database:** Data store for New Zealand place name information
 including a record of decsions and a history of database data change. A web
 schema also holds a subset of this information in the format as required by
-the web application
+the web application. Data in the web app schema is periodically updated by NZGB staff using the publish data function in the administration tool (QGIS Plugin).
+This runs a custom stored databse procedure that updates the web app schema.
 * **NZGB Gazetteer QGIS Plugin:** Data editing and maintenance interface. The
-plugin connects to the NZGB Gazetteer database and edits the data stored in
-the database.
-* [NZGB Place Names Web Application: ](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names) public user interface.
+plugin connects to the NZGB Gazetteer database and allows the plugin's user to edit the data stored in this database. The connection to the NZGB Gazetteer database is via a Python/pg library that is passed the users AD creditials.
+* [NZGB Place Names Web Application: ](http://www.linz.govt.nz/regulatory/place-names/find-name/new-zealand-gazetteer-official-geographic-names/new-zealand-gazetteer-search-place-names) Public user interface that allows the public to search and review official and non-official place name information. This is developed by Datacom. The NZGB Gazetteer Database schema to support this was developed in-house (LINZ). The web application is hosted in the DMZ and connects directly to the production database (server:prdgeo01).
 
 ![current-state-database-deployment](images/gazetteer_components.png)
 
@@ -158,15 +153,14 @@ There is no automated deployment of required underlying operating system and
 software dependencies. This greatly extends required time for potential disaster
 recovery and prevents reliable maintenance, support and development.
 
-![current-state-database-deployment](images/Migration_Curr_state.png)
+![current-state-database-deployment](images/futurestate_gazetteer_components.png)
 Diagram: Current state of NZGB Database deployment
 
 #### NZGB Gazetteer QGIS Plugin
-The NZGB Gazetteer QGIS Plugin is installed on NZGB staff desktop machines.
+The NZGB Gazetteer QGIS Plugin is installed on NZGB staff desktop machines. The connection to the NZGB Gazetteer Database is handled by a python module (database.py). For database connection parameters ('host, 'database' ...) this modules either uses operating system environment variables or defualts to hardcoded (in the python module) production environment paramters.      
 
 #### NZGB Gazetteer Place Names Web Application
-TODO: description of NZGB Place Names Web Application
-
+The NZGB Gazetteer Place Names Web Application is owner by the NZGB and maintained by Datacom. Datacom manages all configurations and connections to the NZGB Gazetteer Database.
 
 ### Target Operating Model
 #### Description
@@ -182,12 +176,14 @@ The final product will see a process that will run an entire migration with
 minimal user input commands (ideally one, but no more than three) and report on
 the state of the migrated product.
 
-TODO: Diagram
+![current-state-database-deployment](images/Migration_Curr_state.png)
+Diagram: Future state of NZGB Database. Note this is a migration project. The final product does not differ greatly from the current state product.  
+
+
 
 #### Roles and Responsibilities
 List of roles and responsibilities in logical order using RACI Matrix:
 
-TODO: Gazetteer Development ?
 
 | Activity                                           | DC | DS | NZGB |
 |----------------------------------------------------|----|----|------|
@@ -240,11 +236,10 @@ List of required actions in logical order:
 #### Decommissioned Servers
 List of servers to be decommissioned:
 
-TODO: This repo is public. DO we want to place a server name here??
 
 | Server Name | Description                                  |
 |-------------|----------------------------------------------|
-| TODO        | TODO                                         |
+| prdgeo01    | kill                                         |
 
 #### Cost Estimate
 
